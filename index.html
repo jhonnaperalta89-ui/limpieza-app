@@ -19,7 +19,6 @@
 
         body {
             font-family: var(--fuente-principal);
-            /* Fondo de playa con atardecer de sol rojo en el horizonte */
             background: linear-gradient(rgba(15, 59, 52, 0.4), rgba(15, 59, 52, 0.4)), url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80') no-repeat center center fixed;
             background-size: cover;
             color: #333;
@@ -284,9 +283,29 @@
             color: #ddd;
         }
 
-        .footer-tagline {
+        .footer-legal-links {
             text-align: center;
             margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            font-size: 0.88rem;
+        }
+
+        .footer-legal-links a {
+            color: #e2dcd0;
+            text-decoration: underline;
+            margin: 0 12px;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .footer-legal-links a:hover {
+            color: #ffffff;
+        }
+
+        .footer-tagline {
+            text-align: center;
+            margin-top: 15px;
             font-style: italic;
             font-size: 1rem;
             color: #ccc;
@@ -312,7 +331,7 @@
             background-color: white;
             padding: 25px;
             border-radius: 20px;
-            width: 420px;
+            width: 440px;
             max-width: 90%;
             position: relative;
             box-shadow: 0 15px 30px rgba(0,0,0,0.2);
@@ -321,7 +340,12 @@
         }
 
         .reserva-form-box h3 { color: var(--color-principal); margin-top: 0; }
-        .reserva-form-box input, select, textarea {
+        .reserva-form-box input[type="text"],
+        .reserva-form-box input[type="tel"],
+        .reserva-form-box input[type="date"],
+        .reserva-form-box input[type="time"],
+        .reserva-form-box select,
+        .reserva-form-box textarea {
             width: 100%;
             padding: 10px;
             margin-bottom: 10px;
@@ -338,6 +362,40 @@
             color: var(--color-principal);
             display: block;
             margin-bottom: 3px;
+        }
+
+        .legal-check-container {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin: 12px 0 8px 0;
+            background: #f8f7f4;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid #e5e2dc;
+        }
+
+        .legal-check-container input[type="checkbox"] {
+            width: auto;
+            margin-top: 3px;
+            accent-color: var(--color-principal);
+            cursor: pointer;
+        }
+
+        .legal-check-container label {
+            font-size: 0.78rem;
+            font-weight: 400;
+            color: #444;
+            margin: 0;
+            line-height: 1.4;
+            cursor: pointer;
+        }
+
+        .legal-check-container a {
+            color: var(--color-principal);
+            font-weight: 600;
+            text-decoration: underline;
+            cursor: pointer;
         }
 
         .btn-cerrar-form {
@@ -360,6 +418,93 @@
             font-weight: 600;
             font-size: 1rem;
             margin-top: 10px;
+        }
+
+        /* Modal Documentos Legales */
+        #modalLegalContainer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2500;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .modal-legal-box {
+            background: #ffffff;
+            width: 720px;
+            max-width: 100%;
+            max-height: 85vh;
+            border-radius: 20px;
+            padding: 30px;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-legal-header {
+            border-bottom: 2px solid #eee;
+            padding-bottom: 12px;
+            margin-bottom: 15px;
+            padding-right: 30px;
+        }
+
+        .modal-legal-header h3 {
+            margin: 0;
+            color: var(--color-principal);
+            font-size: 1.35rem;
+        }
+
+        .modal-legal-header span {
+            font-size: 0.8rem;
+            color: #777;
+        }
+
+        .modal-legal-body {
+            overflow-y: auto;
+            padding-right: 10px;
+            font-size: 0.9rem;
+            color: #444;
+            line-height: 1.65;
+        }
+
+        .modal-legal-body h4 {
+            color: var(--color-principal);
+            margin: 18px 0 6px 0;
+            font-size: 1rem;
+        }
+
+        .modal-legal-body p, .modal-legal-body ul {
+            margin: 0 0 10px 0;
+        }
+
+        .modal-legal-body ul {
+            padding-left: 20px;
+        }
+
+        .modal-legal-footer {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+            text-align: right;
+        }
+
+        .btn-cerrar-legal {
+            background-color: var(--color-principal);
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: var(--fuente-principal);
         }
     </style>
 </head>
@@ -403,7 +548,7 @@
                 <li><i class="fas fa-check"></i> Lavado de sábanas y toallas</li>
             </ul>
             <div class="card-footer">
-                <a href="#" class="btn-reservar" onclick="abrirFormulario('Limpieza Entre Huéspedes')">Reservar Ahora</a>
+                <a href="#" class="btn-reservar" onclick="abrirFormulario('Limpieza Entre Huéspedes'); return false;">Reservar Ahora</a>
                 <div class="airbnb-badge">
                     <i class="fab fa-airbnb"></i>
                     <div>ARRENDOS<br>VACACIONALES</div>
@@ -430,7 +575,7 @@
                 <li><i class="fas fa-check"></i> Ideal para entrega o puesta a punto</li>
             </ul>
             <div class="card-footer">
-                <a href="#" class="btn-reservar" onclick="abrirFormulario('Limpieza Profunda')">Reservar Ahora</a>
+                <a href="#" class="btn-reservar" onclick="abrirFormulario('Limpieza Profunda'); return false;">Reservar Ahora</a>
                 <div class="airbnb-badge">
                     <i class="fas fa-shield-halved" style="color: var(--color-secundario);"></i>
                     <div>GARANTÍA<br>BRILLACLEAN</div>
@@ -499,7 +644,14 @@
                 </div>
             </div>
         </div>
-        <p class="footer-tagline">Limpieza que suma valor ♡</p>
+
+        <div class="footer-legal-links">
+            <a onclick="abrirModalLegal('privacidad')">Política de Privacidad (Ley N° 19.628)</a>
+            <span>|</span>
+            <a onclick="abrirModalLegal('terminos')">Términos y Condiciones (Ley N° 19.496)</a>
+        </div>
+
+        <p class="footer-tagline">Limpieza que suma valor ♡ — © 2026 BrillaClean Chile</p>
     </footer>
 
     <!-- Formulario flotante de reserva -->
@@ -540,8 +692,30 @@
                 <label>Observaciones y Cuidados Especiales</label>
                 <textarea id="observacionesCliente" rows="2" placeholder="Ej: Llave en conserjería, cuidado con el piso flotante..."></textarea>
 
+                <div class="legal-check-container">
+                    <input type="checkbox" id="aceptoPoliticas" required>
+                    <label for="aceptoPoliticas">
+                        He leído y acepto los <a onclick="abrirModalLegal('terminos')">Términos y Condiciones</a> y autorizo el tratamiento de mis datos personales conforme a la <a onclick="abrirModalLegal('privacidad')">Política de Privacidad</a> (Ley N° 19.628).
+                    </label>
+                </div>
+
                 <button type="submit">Enviar Reserva</button>
             </form>
+        </div>
+    </div>
+
+    <!-- Modal Legal (Privacidad y Términos) -->
+    <div id="modalLegalContainer">
+        <div class="modal-legal-box">
+            <span class="btn-cerrar-form" onclick="cerrarModalLegal()"><i class="fas fa-times"></i></span>
+            <div class="modal-legal-header">
+                <h3 id="tituloModalLegal">Política de Privacidad</h3>
+                <span>Vigente conforme a la legislación de la República de Chile</span>
+            </div>
+            <div class="modal-legal-body" id="contenidoModalLegal"></div>
+            <div class="modal-legal-footer">
+                <button class="btn-cerrar-legal" onclick="cerrarModalLegal()">Cerrar</button>
+            </div>
         </div>
     </div>
 
@@ -566,6 +740,73 @@
         }
         const db = firebase.firestore();
 
+        const textosLegales = {
+            privacidad: {
+                titulo: "Política de Privacidad y Protección de Datos Personales",
+                html: `
+                    <p>En cumplimiento de la <strong>Ley N° 19.628 sobre Protección de la Vida Privada</strong> de la República de Chile (y sus modificaciones vigentes), <strong>BrillaClean</strong> informa a sus usuarios y clientes sobre el tratamiento de los datos personales recolectados a través de este sitio web.</p>
+
+                    <h4>1. Responsable del Tratamiento</h4>
+                    <p>El responsable de la base de datos es <strong>BrillaClean</strong>, con operación en las comunas de La Serena y Coquimbo, Región de Coquimbo, Chile. Canal de contacto directo: <strong>+56 9 5968 8129</strong>.</p>
+
+                    <h4>2. Datos Personales Recolectados</h4>
+                    <p>Para gestionar y ejecutar las reservas de servicios de limpieza, solicitamos únicamente los datos estrictamente necesarios:</p>
+                    <ul>
+                        <li>Nombre completo del solicitante.</li>
+                        <li>Número de teléfono de contacto (llamadas o WhatsApp).</li>
+                        <li>Dirección física del inmueble donde se realizará el servicio.</li>
+                        <li>Fecha, rango horario seleccionado e instrucciones de acceso o cuidado.</li>
+                    </ul>
+
+                    <h4>3. Finalidad del Tratamiento y Consentimiento</h4>
+                    <p>Al marcar la casilla de aceptación y enviar el formulario, el titular otorga su consentimiento expreso e informado para que sus datos sean utilizados exclusivamente para: coordinar la visita del equipo de limpieza, confirmar disponibilidad horaria, emitir comprobantes y dar seguimiento al estado de la orden.</p>
+
+                    <h4>4. Almacenamiento, Seguridad y Confidencialidad</h4>
+                    <p>Los registros se almacenan en infraestructura segura en la nube (Google Firebase) bajo protocolos de cifrado en tránsito (HTTPS/TLS) y reglas de acceso restringido. <strong>BrillaClean no vende, arrienda ni cede datos personales a terceros</strong> con fines comerciales o publicitarios.</p>
+
+                    <h4>5. Derechos del Titular (Derechos ARCO)</h4>
+                    <p>Conforme a la Ley N° 19.628, el usuario podrá solicitar en cualquier momento el <strong>Acceso, Rectificación, Cancelación (eliminación) u Oposición</strong> respecto de sus datos personales comunicándose al teléfono/WhatsApp <strong>+56 9 5968 8129</strong>, indicando su nombre y código de orden.</p>
+                `
+            },
+            terminos: {
+                titulo: "Términos y Condiciones del Servicio",
+                html: `
+                    <p>Los presentes Términos y Condiciones regulan la contratación y prestación de servicios de limpieza ofrecidos por <strong>BrillaClean</strong> en <strong>La Serena y Coquimbo</strong>, en conformidad con la <strong>Ley N° 19.496 sobre Protección de los Derechos de los Consumidores</strong> en Chile.</p>
+
+                    <h4>1. Alcance de los Servicios y Tarifas</h4>
+                    <ul>
+                        <li><strong>Limpieza Entre Huéspedes ($35.000 CLP):</strong> Pensada para rotación de arriendos vacacionales. Incluye cambio de sábanas, lavado de sábanas y toallas, limpieza de habitaciones, baños, living, comedor, cocina, vidrios interiores, superficies y retiro de basura.</li>
+                        <li><strong>Limpieza Profunda ($70.000 CLP):</strong> Limpieza detallada de espacios, desinfección de áreas críticas, limpieza a fondo de electrodomésticos, cristales, marcos, zócalos y eliminación exhaustiva de polvo o manchas.</li>
+                    </ul>
+                    <p><em>Nota:</em> Los valores publicados aplican a propiedades estándar (departamentos o casas de hasta 3 dormitorios y 2 baños). Inmuebles de mayor superficie o condiciones extraordinarias podrán requerir cotización previa antes de confirmar la orden.</p>
+
+                    <h4>2. Proceso de Reserva y Confirmación</h4>
+                    <p>El envío del formulario genera una solicitud en estado <strong>Pendiente</strong> identificada con un código único. La reserva se considera confirmada una vez verificada la disponibilidad horaria y actualizada en el sistema (consultable en la sección <em>"Consulta el estado de tu orden"</em>).</p>
+
+                    <h4>3. Acceso al Inmueble y Suministros Básicos</h4>
+                    <p>El cliente deberá garantizar el acceso puntual a la propiedad en el horario acordado (entrega de llaves, clave electrónica o autorización en conserjería) y asegurar que el inmueble cuente con suministro básico de agua potable y energía eléctrica para ejecutar las labores.</p>
+
+                    <h4>4. Reprogramación y Cancelaciones</h4>
+                    <p>Las solicitudes de cambio de horario o cancelación sin costo deberán informarse con al menos <strong>12 horas de anticipación</strong> al teléfono +56 9 5968 8129. De no poder ingresar al inmueble por causas atribuibles al cliente tras 20 minutos de espera, el servicio podrá considerarse perdido o sujeto a recargo por traslado.</p>
+
+                    <h4>5. Cuidado de Bienes y Garantía de Satisfacción</h4>
+                    <p>BrillaClean utiliza insumos profesionales adecuados para cada superficie. El cliente debe advertir previamente en el campo <em>"Observaciones"</em> sobre materiales delicados u objetos de alto valor. Cualquier observación sobre el resultado del servicio debe reportarse dentro de las <strong>24 horas siguientes</strong> a su término para gestionar la revisión correspondiente.</p>
+                `
+            }
+        };
+
+        function abrirModalLegal(tipo) {
+            const doc = textosLegales[tipo];
+            if (!doc) return;
+            document.getElementById("tituloModalLegal").textContent = doc.titulo;
+            document.getElementById("contenidoModalLegal").innerHTML = doc.html;
+            document.getElementById("modalLegalContainer").style.display = "flex";
+        }
+
+        function cerrarModalLegal() {
+            document.getElementById("modalLegalContainer").style.display = "none";
+        }
+
         function abrirFormulario(servicio) {
             document.getElementById("reservaFormContainer").style.display = "flex";
             document.getElementById("tipoServicioSeleccionado").value = servicio;
@@ -579,6 +820,12 @@
         if(formSolicitud) {
             formSolicitud.addEventListener("submit", async (e) => {
                 e.preventDefault();
+
+                if (!document.getElementById("aceptoPoliticas").checked) {
+                    alert("⚠️ Debes aceptar los Términos y Condiciones y la Política de Privacidad para continuar.");
+                    return;
+                }
+
                 const nombre = document.getElementById("nombreCliente").value;
                 const telefono = document.getElementById("telefonoCliente").value;
                 const fecha = document.getElementById("fechaServicio").value;
@@ -629,6 +876,7 @@
                     direccion: direccion,
                     tipoServicio: tipoServicio,
                     observaciones: observaciones,
+                    aceptoPoliticas: true,
                     estado: "Pendiente",
                     timestamp: firebase.firestore.FieldValue.serverTimestamp()
                 };
